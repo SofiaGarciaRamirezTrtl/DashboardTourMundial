@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose:   #c9748f;
+      --wine:   #7b2d42;
+      --mauve:  #8b5a6b;
+      --bg:     #0d0a0b;
+      --card:   #1c1218;
+      --border: #2e1e26;
+      --text:   #e8dce2;
+      --muted:  #7a6570;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(123,45,66,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 90% 80%, rgba(201,116,143,0.07) 0%, transparent 55%);
+    }
+    h1, h2 { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.04em; }
+    .section-line::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 2px;
+      background: var(--rose);
+      margin-bottom: 10px;
+    }
+    .field {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 10px 14px;
+      width: 100%;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .field:focus { border-color: var(--rose); }
+    .field option { background: #1c1218; }
+    .btn-main {
+      background: linear-gradient(135deg, #9e2a3f, #cd597e);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 28px;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-main:hover  { opacity: 0.88; }
+    .btn-main:active { transform: scale(0.98); }
+    .sound-btn {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 22px 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .sound-btn:hover  { border-color: var(--mauve); }
+    .sound-btn.active {
+      background: rgba(201,116,143,0.14);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .screen {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 4px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--rose);
+      cursor: pointer;
+    }
+    .inv-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .inv-item:hover { background: rgba(255,255,255,0.03); }
+    .inv-item.loaded {
+      border-color: rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.06);
+      color: #34d399;
+      text-decoration: line-through;
+    }
+    .inv-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .inv-item.loaded .inv-dot { background: #34d399; }
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--rose);
+    }
+    .success-msg {
+      display: none;
+      background: rgba(52,211,153,0.08);
+      border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #34d399;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen py-12 px-4">
+
+  <header class="max-w-4xl mx-auto mb-12 text-center">
+    <p class="text-xs tracking-widest mb-3" style="color: var(--muted);">BACKSTAGE SYSTEM</p>
+    <h1 class="text-5xl font-light">Dashboard del Tour</h1>
+    <div class="divider mt-6"></div>
+  </header>
+
+  <main class="max-w-4xl mx-auto space-y-10">
+
+    <!-- ETAPA 1-->
+    <section style="background: var(--card); border: 1px solid var(--border);" class="rounded-xl p-8">
+      <div class="section-line mb-2">
+        <h2 class="text-3xl font-light">Taquilla VIP</h2>
+      </div>
+      <p class="text-xs mt-1 mb-8" style="color: var(--muted);">Registro de acceso para el evento. Completa los campos con cuidado.</p>
+
+      <form id="ticketForm" novalidate class="space-y-6">
+        <div>
+          <label class="block text-xs tracking-widest mb-2" style="color: var(--muted);">NOMBRE EN EL GAFETE VIP</label>
+          <input type="text" id="badgeName" class="field" placeholder="Escribe tu nombre..." />
+          <p id="charCount" class="text-xs mt-1" style="color: var(--muted);">0 / 20 caracteres</p>
+        </div>
+        <div>
+          <label class="block text-xs tracking-widest mb-2" style="color: var(--muted);">ZONA</label>
+          <select id="zoneSelect" class="field">
+            <option value="100">General — $100</option>
+            <option value="250">Gradas — $250</option>
+            <option value="500">Snake Pit VIP — $500</option>
+          </select>
+        </div>
+        <div class="flex items-end justify-between py-4" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+          <span class="text-xs tracking-widest" style="color: var(--muted);">TOTAL A PAGAR</span>
+          <span id="priceDisplay" class="price-tag">$100</span>
+        </div>
+        <div id="successMsg" class="success-msg">
+          Registro completado. Tu gafete ha sido generado correctamente.
+        </div>
+        <button type="submit" class="btn-main">CONFIRMAR COMPRA</button>
+      </form>
+    </section>
+
+    <!-- ETAPA 2-->
+    <section style="background: var(--card); border: 1px solid var(--border);" class="rounded-xl p-8">
+      <div class="section-line mb-2">
+        <h2 class="text-3xl font-light">Soundboard</h2>
+      </div>
+      <p class="text-xs mt-1 mb-8" style="color: var(--muted);">Panel de control rápido para probar efectos</p>
+
+      <div class="grid grid-cols-2 gap-4 mb-6" id="soundGrid">
+        <button class="sound-btn" data-sound="Riff de Guitarra">Riff de Guitarra</button>
+        <button class="sound-btn" data-sound="Doble Bombo">Doble Bombo</button>
+        <button class="sound-btn" data-sound="Grito del Publico">Grito del Publico</button>
+        <button class="sound-btn" data-sound="Fuego">Fuego</button>
+      </div>
+
+      <div class="screen mb-6" id="soundScreen">
+        Ningun efecto activo. Presiona un boton para reproducir
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-3">
+          <label class="text-xs tracking-widest" style="color: var(--muted);">DISTORSION</label>
+          <span id="distortionVal" class="text-xs" style="color: var(--rose);">0%</span>
+        </div>
+        <input type="range" id="distortionRange" min="0" max="100" value="0" />
+      </div>
+    </section>
+
+    <!-- ETAPA 3 -->
+    <section style="background: var(--card); border: 1px solid var(--border);" class="rounded-xl p-8">
+      <div class="section-line mb-2">
+        <h2 class="text-3xl font-light">Inventario de Escenario</h2>
+      </div>
+      <p class="text-xs mt-1 mb-8" style="color: var(--muted);">Lista de equipos para carga. Haz click en un elemento para marcarlo como cargado.</p>
+
+      <div class="mb-6">
+        <input type="text" id="searchInput" class="field" placeholder="Buscar equipo..." />
+      </div>
+
+      <div id="inventoryList" class="space-y-2">
+        <div class="inv-item" data-name="Amplificador Marshall JCM900"><span class="inv-dot"></span><span>Amplificador Marshall JCM900</span></div>
+        <div class="inv-item" data-name="Pedalera Boss GT-1000"><span class="inv-dot"></span><span>Pedalera Boss GT-1000</span></div>
+        <div class="inv-item" data-name="Bateria Pearl Masters"><span class="inv-dot"></span><span>Bateria Pearl Masters</span></div>
+        <div class="inv-item" data-name="Microfono Shure SM58"><span class="inv-dot"></span><span>Microfono Shure SM58</span></div>
+        <div class="inv-item" data-name="Consola Allen Heath SQ-7"><span class="inv-dot"></span><span>Consola Allen &amp; Heath SQ-7</span></div>
+        <div class="inv-item" data-name="Monitor de escenario QSC K12"><span class="inv-dot"></span><span>Monitor de escenario QSC K12</span></div>
+        <div class="inv-item" data-name="Cables XLR 10m (x20)"><span class="inv-dot"></span><span>Cables XLR 10m (x20)</span></div>
+        <div class="inv-item" data-name="Soporte de microfono tipo jirafa"><span class="inv-dot"></span><span>Soporte de microfono tipo jirafa</span></div>
+        <div class="inv-item" data-name="Torres de iluminacion LED"><span class="inv-dot"></span><span>Torres de iluminacion LED</span></div>
+        <div class="inv-item" data-name="Maquina de humo Chauvet AMHAZE II"><span class="inv-dot"></span><span>Maquina de humo Chauvet AMHAZE II</span></div>
+        <div class="inv-item" data-name="Rack de efectos Behringer FX2000"><span class="inv-dot"></span><span>Rack de efectos Behringer FX2000</span></div>
+        <div class="inv-item" data-name="Interfaz Universal Audio Apollo X8"><span class="inv-dot"></span><span>Interfaz Universal Audio Apollo X8</span></div>
+      </div>
+
+      <p id="noResults" class="text-xs text-center mt-4 hidden" style="color: var(--muted);">Ningun equipo coincide con la busqueda.</p>
+    </section>
+
+  </main>
+
+  <footer class="max-w-4xl mx-auto mt-12 text-center">
+    <div class="divider mb-6"></div>
+    <p class="text-xs tracking-widest" style="color: var(--muted);">SISTEMA INTERNO — PRODUCCION EN VIVO 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
